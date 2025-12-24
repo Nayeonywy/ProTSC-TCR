@@ -18,7 +18,7 @@ The model employs an SE(3)-equivariant diffusion network that jointly models seq
 
 ## 🚀 Methodology
 
-The core innovation lies in our **Three-Stage Progressive Transfer** strategy (as shown in Fig. 1a):
+The core innovation lies in our **Three-Stage Progressive Transfer** strategy:
 
 1.  **Level 1 (Antibody Pre-training):** 
     *   **Data:** Antibody-Antigen complexes from **SAbDab** (adapted to TCR numbering).
