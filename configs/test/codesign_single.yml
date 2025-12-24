@@ -1,0 +1,29 @@
+mode: single_cdr
+model:
+  #checkpoint: specific_finetune_dir/codesign_single_2025_04_17__17_39_48/checkpoints/303000.pt
+  #checkpoint: trained_models/codesign_single.pt
+  #checkpoint: tcronly_logs/codesign_single_2025_01_01__18_23_53/checkpoints/39500.pt
+  #checkpoint: /root/diffab-main3/ac_logs/codesign_single_2025_04_28__09_15_45/checkpoints/best_model.pt
+  #checkpoint: finetunest_logs/codesign_single_2025_04_29__21_42_34/checkpoints/best_model.pt
+  #checkpoint: abtcr_logs/codesign_single_2025_05_26__12_57_35/checkpoints/best_model.pt codesign_single.pt
+  checkpoint: ./best_model.pt 
+  #checkpoint: ./fixbb.pt
+  #checkpoint: ./checkpoints2/best_model.pt
+sampling:
+  seed: 2023
+  sample_structure: true
+  sample_sequence: true
+  cdrs:
+    - H_CDR3
+    
+    
+   
+  num_samples: 1000
+
+dataset:
+  test:
+    type: sabdab
+    summary_path: ./data/sabdab_summary_all.tsv
+    chothia_dir: ./data/all_structures/chothia
+    processed_dir: ./data/processed
+    split: test

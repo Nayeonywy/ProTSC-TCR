@@ -1,0 +1,69 @@
+model:
+  type: diffab
+  res_feat_dim: 128
+  pair_feat_dim: 64
+  use_energy_module: True
+  energy:
+    scorefxn: 'ref2015'  # Rosetta scoring function
+    min_tolerance: 0.01  # Minimization tolerance
+    max_iter: 100        # Max minimization steps
+  diffusion:
+    num_steps: 100
+    eps_net_opt:
+      num_layers: 6
+  train_structure: true
+  train_sequence: true
+
+train:
+  loss_weights:
+    rot: 1.0
+    pos: 1.0
+    seq: 1.0
+  dynamic_loss_weights: ['pos', 'seq','rot']  # 需要动态调整的loss项
+  
+  max_iters: 500_000
+  val_freq: 100
+  early_stopping:
+    enabled: true
+    patience: 20  # 验证集多少次不下降就停止 (注意这是次数，不是epoch数，取决于val_freq)
+    delta: 0.0    # 最小改进阈值
+  batch_size: 12
+  seed: 2022
+  max_grad_norm: 100.0
+  optimizer:
+    type: adam
+    lr: 3.e-7
+    weight_decay: 1.e-11
+    beta1: 0.9
+    beta2: 0.999
+  scheduler:
+    type: plateau
+    factor: 0.8
+    patience: 10
+    min_lr: 1.e-11
+
+dataset:
+  train:
+    type: sabdab
+    summary_path: ./data/sabdab_summary_all.tsv
+    chothia_dir: ./c1
+    #chothia_dir: ./cho
+    processed_dir: ./data/processed
+    split: train
+    confidence_path: ./a.json  # 或 .csv，格式为 {"pdb_id": 0.5, ...}
+    transform:
+    - type: mask_single_cdr
+    - type: merge_chains
+    - type: patch_around_anchor
+  val:
+    type: sabdab
+    summary_path: ./data/sabdab_summary_all.tsv
+    chothia_dir: ./chothia
+    #chothia_dir: ./cho
+    processed_dir: ./data/processed
+    split: val
+    transform:
+    - type: mask_single_cdr
+      selection: CDR3
+    - type: merge_chains
+    - type: patch_around_anchor
